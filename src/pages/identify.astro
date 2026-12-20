@@ -1,0 +1,92 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import { birdsIndex } from '@/lib/data';
+import ColorChips from '@/components/ColorChips.astro';
+import { REGIONS, HABITATS, SIZE } from '@/content/enums';
+---
+
+<Layout title="识别助手">
+  <p class="muted">选择你能看清的特征。居留型因地区而异，候选资料待核对。</p>
+  <noscript>
+    请开启 JavaScript 或<a href={url('birds/')}>浏览图鉴</a>
+  </noscript>
+  <form class="card" hidden data-base={url('birds/')} data-birds={JSON.stringify(birdsIndex)}>
+    <div class="row">
+      {(
+        [
+          ['size', '体型', SIZE],
+          ['habitat', '生境', HABITATS],
+          ['month', '月份', Array.from({ length: 12 }, (_, i) => i + 1)],
+          ['region', '地区', REGIONS],
+        ] as const
+      ).map(([name, label, values]) => (
+        <label>
+          {label}{' '}
+          <select name={name}>
+            <option value="">不限</option>
+            {values.map((v, i) => (
+              <option value={v}>
+                {name === 'size' ? ['比麻雀小', '麻雀', '乌鸫', '喜鹊', '苍鹭'][i] : v}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+    <p>主色（最多两项）</p>
+    <div class="row">
+      <ColorChips />
+      <button type="reset">清空条件</button>
+    </div>
+  </form>
+  <p id="msg" aria-live="polite"></p>
+  <div class="grid" id="matches"></div>
+  <aside>识别助手仅用于缩小范围，请结合图鉴详情核对。</aside>
+  <script>
+    import { identify } from '@/lib/identify';
+    const form = document.querySelector<HTMLFormElement>('form[data-birds]')!,
+      birds = JSON.parse(form.dataset.birds!),
+      out = document.querySelector('#matches')!;
+    function update() {
+      const data = new FormData(form),
+        colors = data.getAll('color').map(String);
+      for (const box of form.querySelectorAll<HTMLInputElement>('input'))
+        box.disabled = !box.checked && colors.length >= 2;
+      const hits = identify(birds, {
+        colors,
+        month: Number(data.get('month')),
+        size: String(data.get('size')),
+        region: String(data.get('region')),
+        habitat: String(data.get('habitat')),
+      });
+      document.querySelector('#msg')!.textContent = hits.length
+        ? '候选 ' + hits.length + ' 种'
+        : [...data.values()].some(Boolean)
+          ? '没有匹配，请放宽条件'
+          : '请至少选择一个条件';
+      out.replaceChildren();
+      for (const { b, reasons } of hits) {
+        const c = document.createElement('div'),
+          a = document.createElement('a'),
+          p = document.createElement('p'),
+          link = document.createElement('a');
+        c.className = 'card';
+        a.textContent = b.nameZh;
+        a.href = form.dataset.base + b.slug + '/';
+        p.textContent = reasons.join(' · ') || '弱匹配';
+        link.href = a.href + '#compare';
+        link.textContent = '查看易混淆种';
+        c.append(a, p, link);
+        out.append(c);
+      }
+    }
+    form.hidden = false;
+    form.querySelector<HTMLSelectElement>('[name=month]')!.value = String(
+      new Date().getMonth() + 1,
+    );
+    form.oninput = update;
+    form.onreset = () => setTimeout(update);
+    update();
+  </script>
+</Layout>

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "term-0",
+    "term": "留鸟",
+    "pinyin": "l",
+    "definition": "全年在当地活动的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-1",
+    "term": "夏候鸟",
+    "pinyin": "x",
+    "definition": "暖季来此繁殖、冷季离开的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-2",
+    "term": "冬候鸟",
+    "pinyin": "d",
+    "definition": "在当地过冬，春季迁出的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-3",
+    "term": "旅鸟",
+    "pinyin": "l",
+    "definition": "迁徙途中经过当地的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-4",
+    "term": "迷鸟",
+    "pinyin": "m",
+    "definition": "偏离通常分布范围偶然出现的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-5",
+    "term": "迁徙",
+    "pinyin": "q",
+    "definition": "在繁殖地和非繁殖地之间的季节性移动",
+    "verified": false
+  },
+  {
+    "id": "term-6",
+    "term": "繁殖羽",
+    "pinyin": "f",
+    "definition": "繁殖季常见的羽色与斑纹组合",
+    "verified": false
+  },
+  {
+    "id": "term-7",
+    "term": "非繁殖羽",
+    "pinyin": "f",
+    "definition": "繁殖季以外常见的羽衣",
+    "verified": false
+  },
+  {
+    "id": "term-8",
+    "term": "幼鸟",
+    "pinyin": "y",
+    "definition": "尚处于早期生长阶段的鸟",
+    "verified": false
+  },
+  {
+    "id": "term-9",
+    "term": "亚成鸟",
+    "pinyin": "y",
+    "definition": "已经接近成年但尚未完全成熟的个体",
+    "verified": false
+  },
+  {
+    "id": "term-10",
+    "term": "眉纹",
+    "pinyin": "m",
+    "definition": "眼睛上方沿头侧延伸的色带",
+    "verified": false
+  },
+  {
+    "id": "term-11",
+    "term": "过眼纹",
+    "pinyin": "g",
+    "definition": "穿过眼睛位置的条纹",
+    "verified": false
+  },
+  {
+    "id": "term-12",
+    "term": "翼斑",
+    "pinyin": "y",
+    "definition": "翅上与周围颜色不同的斑块",
+    "verified": false
+  },
+  {
+    "id": "term-13",
+    "term": "翼上覆羽",
+    "pinyin": "y",
+    "definition": "覆盖在翅膀上侧飞羽根部的羽毛",
+    "verified": false
+  },
+  {
+    "id": "term-14",
+    "term": "飞羽",
+    "pinyin": "f",
+    "definition": "翅上承担主要飞行作用的大羽毛",
+    "verified": false
+  },
+  {
+    "id": "term-15",
+    "term": "初级飞羽",
+    "pinyin": "c",
+    "definition": "着生于翅外段手部的飞羽",
+    "verified": false
+  },
+  {
+    "id": "term-16",
+    "term": "次级飞羽",
+    "pinyin": "c",
+    "definition": "着生于前臂尺骨的飞羽",
+    "verified": false
+  },
+  {
+    "id": "term-17",
+    "term": "腰",
+    "pinyin": "y",
+    "definition": "背部后端靠近尾根的区域",
+    "verified": false
+  },
+  {
+    "id": "term-18",
+    "term": "尾上覆羽",
+    "pinyin": "w",
+    "definition": "从上方盖住尾羽根部的羽毛",
+    "verified": false
+  },
+  {
+    "id": "term-19",
+    "term": "尾下覆羽",
+    "pinyin": "w",
+    "definition": "从下方盖住尾羽根部的羽毛",
+    "verified": false
+  },
+  {
+    "id": "term-20",
+    "term": "嘴峰",
+    "pinyin": "z",
+    "definition": "上嘴从基部到尖端的背侧轮廓",
+    "verified": false
+  },
+  {
+    "id": "term-21",
+    "term": "跗跖",
+    "pinyin": "f",
+    "definition": "脚趾根部与跗间关节之间的腿段",
+    "verified": false
+  },
+  {
+    "id": "term-22",
+    "term": "羽冠",
+    "pinyin": "y",
+    "definition": "头顶延长而突出的羽毛",
+    "verified": false
+  },
+  {
+    "id": "term-23",
+    "term": "领环",
+    "pinyin": "l",
+    "definition": "绕颈部延伸的环形色带",
+    "verified": false
+  },
+  {
+    "id": "term-24",
+    "term": "额甲",
+    "pinyin": "e",
+    "definition": "从上嘴基部延伸到额前的角质结构",
+    "verified": false
+  },
+  {
+    "id": "term-25",
+    "term": "虹膜",
+    "pinyin": "h",
+    "definition": "瞳孔外侧带颜色的环状部分",
+    "verified": false
+  },
+  {
+    "id": "term-26",
+    "term": "喉",
+    "pinyin": "h",
+    "definition": "下嘴后方到前颈上部的区域",
+    "verified": false
+  },
+  {
+    "id": "term-27",
+    "term": "胸带",
+    "pinyin": "x",
+    "definition": "横跨前胸的色带",
+    "verified": false
+  },
+  {
+    "id": "term-28",
+    "term": "鸣唱",
+    "pinyin": "m",
+    "definition": "常与求偶或宣示领域有关的有节律发声",
+    "verified": false
+  },
+  {
+    "id": "term-29",
+    "term": "鸣叫（叫声）",
+    "pinyin": "m",
+    "definition": "用于联络、警戒等的发声",
+    "verified": false
+  },
+  {
+    "id": "term-30",
+    "term": "集群",
+    "pinyin": "j",
+    "definition": "多个个体聚在一起活动",
+    "verified": false
+  },
+  {
+    "id": "term-31",
+    "term": "混群",
+    "pinyin": "h",
+    "definition": "不同种鸟组成同一活动群体",
+    "verified": false
+  },
+  {
+    "id": "term-32",
+    "term": "盘旋",
+    "pinyin": "p",
+    "definition": "在空中沿弧线连续绕圈飞行",
+    "verified": false
+  },
+  {
+    "id": "term-33",
+    "term": "悬停",
+    "pinyin": "x",
+    "definition": "在空中相对地面保持位置",
+    "verified": false
+  },
+  {
+    "id": "term-34",
+    "term": "涉禽",
+    "pinyin": "s",
+    "definition": "常在浅水中行走觅食的鸟类",
+    "verified": false
+  },
+  {
+    "id": "term-35",
+    "term": "游禽",
+    "pinyin": "y",
+    "definition": "善于在水面游动的鸟类",
+    "verified": false
+  },
+  {
+    "id": "term-36",
+    "term": "猛禽",
+    "pinyin": "m",
+    "definition": "具有利爪和钩嘴的捕食性鸟类",
+    "verified": false
+  },
+  {
+    "id": "term-37",
+    "term": "攀禽",
+    "pinyin": "p",
+    "definition": "适于攀附树干等表面的鸟类",
+    "verified": false
+  },
+  {
+    "id": "term-38",
+    "term": "鸣禽",
+    "pinyin": "m",
+    "definition": "雀形目中鸣禽类群的统称",
+    "verified": false
+  },
+  {
+    "id": "term-39",
+    "term": "科",
+    "pinyin": "k",
+    "definition": "位于目和属之间的分类等级",
+    "verified": false
+  },
+  {
+    "id": "term-40",
+    "term": "亚种",
+    "pinyin": "y",
+    "definition": "种内具有稳定差异的地理类群",
+    "verified": false
+  },
+  {
+    "id": "term-41",
+    "term": "IOC",
+    "pinyin": "i",
+    "definition": "本站用于指代 IOC 世界鸟类名录",
+    "verified": false
+  },
+  {
+    "id": "term-42",
+    "term": "望远镜倍率",
+    "pinyin": "w",
+    "definition": "透过镜子观察时视角放大的倍数",
+    "verified": false
+  },
+  {
+    "id": "term-43",
+    "term": "物镜口径",
+    "pinyin": "w",
+    "definition": "望远镜前端物镜的有效直径",
+    "verified": false
+  },
+  {
+    "id": "term-44",
+    "term": "视场",
+    "pinyin": "s",
+    "definition": "在固定方向透过镜子能看见的范围",
+    "verified": false
+  }
+]

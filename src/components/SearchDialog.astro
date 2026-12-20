@@ -1,0 +1,61 @@
+---
+import { url } from '@/lib/url';
+---
+
+<button id="search-open">搜索</button>
+<dialog
+  id="search"
+  aria-label="全站搜索"
+  data-path={url(import.meta.env.DEV ? 'dist/pagefind/' : 'pagefind/')}
+>
+  <button id="close">关闭</button>
+  <div id="searchbox"></div>
+</dialog>
+<style>
+  dialog {
+    width: min(92%, 720px);
+    background: #fff;
+    color: #16271e;
+    --surface: #fff;
+    --brand: #2f5d46;
+    --brand-ink: #fff;
+    --ink-muted: #5b665e;
+  }
+  dialog::backdrop {
+    background: #10201999;
+  }
+</style>
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('#search')!;
+  const path = modal.dataset.path!;
+  document.querySelector<HTMLButtonElement>('#close')!.onclick = () => modal.close();
+  document.querySelector<HTMLButtonElement>('#search-open')!.onclick = () => {
+    modal.showModal();
+    if (document.querySelector('#pf')) {
+      modal.querySelector('input')?.focus();
+      return;
+    }
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = path + 'pagefind-ui.css';
+    document.head.append(style);
+    const js = document.createElement('script');
+    js.id = 'pf';
+    js.src = path + 'pagefind-ui.js';
+    js.onload = () => {
+      const UI = (window as typeof window & { PagefindUI: new (o: object) => object }).PagefindUI;
+      new UI({
+        element: '#searchbox',
+        bundlePath: path,
+        baseUrl: import.meta.env.BASE_URL,
+        showImages: false,
+        translations: { placeholder: '搜索鸟种、地点、指南' },
+      });
+      modal.querySelector('input')?.focus();
+    };
+    js.onerror = () => {
+      document.querySelector('#searchbox')!.textContent = '请先运行 pnpm build 生成本地索引';
+    };
+    document.head.append(js);
+  };
+</script>

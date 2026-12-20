@@ -1,0 +1,25 @@
+{
+  "nameZh": "西安灞河滨水步道",
+  "province": "陕西",
+  "city": "西安",
+  "type": "湿地",
+  "bestMonths": [12, 1],
+  "highlights": "冬天比较飞过河面的红嘴鸥和水上的鸭群",
+  "targetSpecies": ["hong-zui-ou"],
+  "beginnerFriendly": true,
+  "description": "西安市林业局曾报道灞河沿岸的红嘴鸥记录。冬日选一段开放的亲水步道，远望河面和空中，留意鸥群转弯时显出的灰白翼背。停下时给行人和骑行者留出空间，遇到围挡就原路返回。不要用面包或其他食物把鸥群引到岸边。",
+  "tips": ["出发前核对管理方公告，沿开放步道观察", "使用望远镜，保持距离，不投喂水鸟"],
+  "ethicsNote": "不进入封闭区域，不发布繁殖或夜栖点位。",
+  "sources": [
+    {
+      "title": "西安市林业局 · 西安鸟类观察与监测",
+      "url": "https://xaqlbhj.xa.gov.cn/xwdt/mtjj/2010875006770810882.html"
+    },
+    {
+      "title": "中国水利报 · 西安城里鸟儿多",
+      "url": "https://www.chinawater.com.cn/dfpd/sxzq2024/mtgz/202405/t20240517_1044141.html"
+    }
+  ],
+  "verified": false,
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,51 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import { birdsByMonth } from '@/lib/data';
+import { xianMonth } from '@/lib/xian';
+const local = birdsByMonth
+  .slice(1)
+  .map((_, i) => ({ month: i + 1, ...xianMonth(i + 1) }))
+  .filter(({ locations }) => locations.length);
+---
+
+<Layout title="季节日历">
+  <section id="xian">
+    <h2>西安周边观鸟日历</h2>
+    <p>
+      冬季看浐灞和渭河的水鸟，三月可参考雁鸣湖的记录。浐灞也有春秋苍鹭和夏季翠鸟、黑水鸡的资料。实际能看到的鸟会随天气和水位变化。
+    </p>
+    <nav aria-label="西安周边观察月份">
+      {local.map(({ month }) => (
+        <a href={url('seasons/' + month + '/#xian')}>{month} 月</a>
+      ))}
+      <a href={url('sites/#xian')}>西安周边地点</a>
+    </nav>
+  </section>
+  <aside data-verified="false">以下为北方季节观察提示，资料待核对。居留型因地区而异。</aside>
+  <div class="grid">
+    {[
+      '春季 · 在水边和林缘留意短暂停歇的迁徙鸟群。',
+      '夏季 · 鸟类繁殖育雏时保持距离，不跟随衔食的亲鸟。',
+      '秋季 · 在开阔地留意过境的猛禽和成群的小鸟。',
+      '冬季 · 从岸边远望越冬水鸟，在落叶后的枝头找留鸟。',
+    ].map((t) => (
+      <p>{t}</p>
+    ))}
+  </div>
+  <div class="grid">
+    {birdsByMonth.slice(1).map((bs, i) => (
+      <a class="card" href={url('seasons/' + (i + 1) + '/')}>
+        <strong>
+          {i + 1} 月 · {bs.length} 种
+        </strong>
+        <p>
+          {bs.length > 0 &&
+            '留意' +
+              (bs.filter((b) => b.data.bestMonths.includes(i + 1))[0] ?? bs[i % bs.length]).data
+                .nameZh}
+        </p>
+      </a>
+    ))}
+  </div>
+</Layout>

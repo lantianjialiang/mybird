@@ -1,0 +1,19 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import { guides } from '@/lib/data';
+---
+
+<Layout title="入门指南">
+  <div class="grid">
+    {guides.map(({ id, data: d }) => (
+      <a class="card" href={url('start/' + id + '/')}>
+        <small>
+          第 {d.order} 课 · {d.readingMinutes} 分钟
+        </small>
+        <h3>{d.title}</h3>
+        {d.description}
+      </a>
+    ))}
+  </div>
+</Layout>

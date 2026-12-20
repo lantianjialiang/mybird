@@ -1,0 +1,30 @@
+---
+import { url } from '../lib/url';
+import SearchDialog from './SearchDialog.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header data-pagefind-ignore>
+  <div class="wrap row">
+    <a class="logo" href={url()}>
+      北方观鸟指南
+    </a>
+    <nav aria-label="主导航">
+      {['首页', '入门', '图鉴', '地点', '季节', '识别助手'].map((t, i) => (
+        <a
+          aria-current={
+            Astro.url.pathname.slice(url().length).split('/')[0] ===
+            ['', 'start', 'birds', 'sites', 'seasons', 'identify'][i]
+              ? 'page'
+              : undefined
+          }
+          href={url(['', 'start/', 'birds/', 'sites/', 'seasons/', 'identify/'][i])}
+        >
+          {t}
+        </a>
+      ))}
+    </nav>
+    <SearchDialog />
+    <ThemeToggle />
+  </div>
+</header>

@@ -1,0 +1,146 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import Card from '@/components/BirdCard.astro';
+import Site from '@/components/SiteCard.astro';
+import { birds, sites, birdsByMonth } from '@/lib/data';
+import { xianSites, xianSiteIds } from '@/lib/xian';
+const featuredSites = [
+  ...xianSites.slice(0, 2),
+  ...sites.filter(({ id }) => !xianSiteIds.has(id)).slice(0, 2),
+];
+const monthly = birdsByMonth.map((list) =>
+  list
+    .slice()
+    .sort(
+      (a, b) =>
+        a.data.priority.localeCompare(b.data.priority) ||
+        Number(b.data.beginnerFriendly) - Number(a.data.beginnerFriendly) ||
+        Number(b.data.images.length > 0) - Number(a.data.images.length > 0),
+    )
+    .slice(0, 8)
+    .map((b) => b.id),
+);
+const featured = birds.filter((b) => monthly.some((ids) => ids.includes(b.id)));
+const picks = birds.filter((b) => b.data.beginnerFriendly && b.data.priority === 'P0').slice(0, 10);
+---
+
+<Layout title="北方观鸟指南" description="从家门口的公园开始，认识中国北方常见鸟类。">
+  <section class="hero">
+    <div>
+      <small>华北 / 东北 / 西北</small>
+      <h1>北方观鸟指南</h1>
+      <p>从家门口的公园开始，认识北方常见的鸟。</p>
+      <div class="row">
+        <a class="btn" href={url('start/')}>
+          开始观鸟 →
+        </a>
+        <a href={url('birds/')}>浏览图鉴</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 480 320" aria-hidden="true">
+      <circle cx="314" cy="120" r="109" fill="#edbe79" />
+      <path fill="#98aea0" d="M0 257Q125 136 260 230T480 174V320H0" />
+      <path fill="#52776b" d="M0 237Q104 316 254 247T480 221V320H0" />
+      <g fill="#193d34">
+        <path d="M0 290Q230 242 480 276V320H0M59 298L175 184Q235 150 241 108C258 44 313 60 330 95L374 112L330 119Q313 238 177 218L76 309Z" />
+        <path stroke="#193d34" stroke-width="6" d="M231 205l14 63m20-68 5 68M77 277L445 227" />
+      </g>
+      <circle cx="302" cy="93" r="6" fill="#fff3cc" />
+      <path fill="#efe6d0" d="M190 191Q243 141 303 170Q277 217 190 191" />
+      <path fill="#396074" d="M127 238Q219 95 277 144Q262 173 127 238" />
+    </svg>
+  </section>
+  <h2 id="now">本月可见</h2>
+  <nav id="months">
+    {Array.from({ length: 12 }, (_, i) => (
+      <a href={url('seasons/' + (i + 1) + '/')}>{i + 1} 月</a>
+    ))}
+  </nav>
+  <div class="birds" id="local" data-months={JSON.stringify(monthly)}></div>
+  <template id="monthly-cards">
+    {featured.map((b) => (
+      <Card bird={b} />
+    ))}
+  </template>
+  <h2>新手首选</h2>
+  <div class="birds">
+    {picks.map((b) => (
+      <Card bird={b} />
+    ))}
+  </div>
+  <h2>按生境找鸟</h2>
+  <nav>
+    {['城市公园', '湿地', '湖泊水库', '山地森林', '农田', '草原'].map((h) => (
+      <a class="card" href={url('birds/?habitat=' + h)}>
+        {h} →
+      </a>
+    ))}
+  </nav>
+  <h2>观鸟地点精选</h2>
+  <div class="grid">
+    {featuredSites.map((s) => (
+      <Site site={s} />
+    ))}
+  </div>
+  <h2>观鸟三原则</h2>
+  <aside>
+    保持距离 · 不干扰繁殖 · 不播放录音引鸟 <a href={url('start/ethics/')}>观鸟礼仪</a>
+  </aside>
+  <script>
+    const m = new Date().getMonth() + 1;
+    const local = document.querySelector<HTMLElement>('#local')!;
+    const cards = document.querySelector<HTMLTemplateElement>('#monthly-cards')!.content;
+    const ids: string[] = JSON.parse(local.dataset.months!)[m];
+    for (const id of ids) {
+      const card = cards.querySelector('[data-id="' + id + '"]');
+      if (card) local.append(card);
+    }
+    document.querySelector('#now')!.textContent = m + ' 月可见';
+    document.querySelectorAll('#months a')[m - 1].setAttribute('aria-current', 'date');
+  </script>
+  <style>
+    #months {
+      margin-bottom: 18px;
+      gap: 6px;
+    }
+    #months a {
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    #months a[aria-current],
+    #months a:hover {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 45%;
+      align-items: center;
+      background: var(--surface);
+      padding-left: 6%;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .hero h1 {
+      margin: 12px 0;
+      color: var(--brand);
+    }
+    .hero svg {
+      align-self: end;
+      width: 100%;
+    }
+    @media (max-width: 768px) {
+      .hero {
+        display: block;
+        padding: 24px 20px 0;
+      }
+      .hero svg {
+        display: block;
+        margin: 0 auto;
+        width: 85%;
+      }
+    }
+  </style>
+</Layout>

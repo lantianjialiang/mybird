@@ -1,0 +1,138 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import { birds, sites, familyIndex } from '@/lib/data';
+import { render } from 'astro:content';
+import SiteCard from '@/components/SiteCard.astro';
+import Status from '@/components/StatusBadge.astro';
+import Image from '@/components/ImageWithCredit.astro';
+import Month from '@/components/MonthBar.astro';
+import Size from '@/components/SizeScale.astro';
+import Card from '@/components/BirdCard.astro';
+export function getStaticPaths() {
+  return birds.map((bird, i) => ({ params: { slug: bird.id }, props: { bird, i } }));
+}
+const { bird, i } = Astro.props,
+  d = bird.data;
+const nearby = sites.filter(
+  (s) => d.siteSlugs.includes(s.id) || s.data.targetSpecies.includes(bird.id),
+);
+const family = familyIndex[d.familyZh]?.filter((b) => b.id !== bird.id).slice(0, 4) ?? [];
+const { Content } = await render(bird);
+---
+
+<Layout title={d.nameZh} description={d.summary} parent={['图鉴 · ' + d.familyZh, 'birds/']}>
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: Astro.url.href,
+    })}
+  />
+  <p>
+    {d.nameEn} · <i>{d.nameSci}</i> {d.aliases.join('、')}
+  </p>
+  <Status status={d.status} /> 难度 {d.difficulty}/3 {d.beginnerFriendly && '新手友好'}{' '}
+  {d.protection === 'national-1' ? '国家一级' : d.protection === 'national-2' ? '国家二级' : ''}
+  <div class="grid">
+    <div>
+      <div class="photo">
+        <Image image={d.images[0]} loading="eager" />
+      </div>
+      {d.images.length > 1 && (
+        <div class="row">
+          {d.images.map((image, i) => (
+            <button type="button" aria-label={'查看照片 ' + (i + 1)} data-photo={i}>
+              <img width="80" height="60" loading="lazy" alt="" src={image.src.src} />
+            </button>
+          ))}
+        </div>
+      )}
+      {d.images.slice(1).map((image) => (
+        <div hidden class="photo">
+          <Image image={image} />
+        </div>
+      ))}
+    </div>
+    <div class="card">
+      {d.lengthCm?.join('–')} cm <Size {...d} />
+      <p>
+        {d.colors.join('、')} · {d.habitats.join('、')}
+      </p>
+      {d.regions.join('、')}
+      <Month present={d.monthsPresent} best={d.bestMonths} />
+      <small>1–12 月 · 数字可见，★ 最佳，· 暂无记录。居留型因地区而异。</small>
+      {d.bestMonths.length > 0 && <p>推荐月份：{d.bestMonths.join('、')}</p>}
+      {!d.verified && <aside>本条目内容尚在核对中</aside>}
+    </div>
+  </div>
+  <article>
+    <Content />
+  </article>
+  <h2 id="compare">易混淆对比</h2>
+  <div class="grid">
+    {d.lookalikes.map((l) => (
+      <div style="max-width:320px">
+        <Card bird={birds.find((b) => b.id === l.slug)} />
+        {l.diff}
+      </div>
+    ))}
+  </div>
+  {d.voice?.xenoCantoUrl && (
+    <p>
+      {d.voice.text}
+      {d.voice.xenoCantoUrl && (
+        <a href={d.voice.xenoCantoUrl} target="_blank" rel="noopener noreferrer">
+          听叫声（外部网站）
+        </a>
+      )}
+    </p>
+  )}
+  <h2>在哪里看</h2>
+  {nearby.length ? (
+    <div class="grid">
+      {nearby.map((s) => (
+        <SiteCard site={s} />
+      ))}
+    </div>
+  ) : (
+    <p>
+      暂无已关联地点。可按生境查找：
+      {d.habitats.map((h) => (
+        <a href={url('birds/?habitat=' + h)}>{h} </a>
+      ))}
+    </p>
+  )}
+  {family.length > 0 && (
+    <>
+      <h2>同科鸟类</h2>
+      <div class="birds">
+        {family.map((b) => (
+          <Card bird={b} />
+        ))}
+      </div>
+    </>
+  )}
+  <p>
+    {d.sources.map((s) => s.title)} · 更新于 {d.updatedAt.toISOString().slice(0, 10)}
+  </p>
+  <nav>
+    {[birds[i - 1], birds[i + 1]].map(
+      (b, n) =>
+        b && (
+          <a href={url('birds/' + b.id + '/')}>
+            {n ? '下一种' : '上一种'} · {b.data.nameZh}
+          </a>
+        ),
+    )}
+  </nav>
+  <script>
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-photo]'))
+      btn.onclick = () =>
+        document
+          .querySelectorAll<HTMLElement>('.photo')
+          .forEach((el, i) => (el.hidden = i !== Number(btn.dataset.photo)));
+  </script>
+</Layout>

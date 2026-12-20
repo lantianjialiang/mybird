@@ -1,0 +1,12 @@
+---
+import type { MarkdownHeading } from 'astro';
+const headings: MarkdownHeading[] = Astro.props.headings;
+---
+
+<nav aria-label="目录">
+  {headings
+    .filter((h) => [2, 3].includes(h.depth))
+    .map((h) => (
+      <a href={'#' + h.slug}>{h.text}</a>
+    ))}
+</nav>

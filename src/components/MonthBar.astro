@@ -1,0 +1,23 @@
+---
+const { present, best = [] } = Astro.props;
+---
+
+<div
+  role="img"
+  aria-label={'可见月份 ' + present.join('、') + ' 最佳 ' + best.join('、')}
+  style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1px;container-type:inline-size"
+>
+  {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
+    <span
+      style={
+        'text-align:center;font-size:10px;font-size:min(12px,6.5cqi);background:var(--' +
+        (best.includes(m) ? 'ochre' : present.includes(m) ? 'brand' : 'bg') +
+        ');color:var(--' +
+        (present.includes(m) ? 'brand-ink' : 'ink') +
+        ')'
+      }
+    >
+      {best.includes(m) ? '★' : present.includes(m) ? m : '·'}
+    </span>
+  ))}
+</div>

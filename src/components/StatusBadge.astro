@@ -1,0 +1,25 @@
+---
+const names: Record<string, string> = { R: '◆ 留鸟', S: '☀ 夏候鸟', W: '❄ 冬候鸟', P: '↔ 旅鸟' };
+const status: string[] = Astro.props.status;
+---
+
+<div class="badges">
+  {status.map((s) => (
+    <small style={'color:var(--' + { R: 'brand', W: 'water', S: 'ochre', P: 'ink' }[s] + ')'}>
+      {names[s]}{' '}
+    </small>
+  ))}
+</div>
+<style>
+  .badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  small {
+    font-size: 14px;
+    padding: 0 5px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+  }
+</style>

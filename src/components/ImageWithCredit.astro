@@ -1,0 +1,38 @@
+---
+import { Picture } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+const { image, loading = 'lazy', showCredit = true } = Astro.props;
+---
+
+{image ? (
+  <figure>
+    <Picture
+      src={image.src}
+      alt={image.alt}
+      widths={[320, 640, 960].filter((width) => width < image.src.width).concat(image.src.width)}
+      sizes={showCredit ? '(max-width:768px) 92vw, 620px' : '(max-width:768px) 45vw, 320px'}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      quality={55}
+      loading={loading}
+    />
+    {showCredit && (
+      <figcaption>
+        {image.caption} {image.credit} ·{' '}
+        {image.licenseUrl ? (
+          <a href={image.licenseUrl}>{image.licenseName ?? image.license}</a>
+        ) : (
+          (image.licenseName ?? image.license)
+        )}
+        {image.sourceUrl && (
+          <>
+            {' '}
+            · <a href={image.sourceUrl}>原图与署名</a> · 已缩放及转码
+          </>
+        )}
+      </figcaption>
+    )}
+  </figure>
+) : (
+  <Placeholder />
+)}

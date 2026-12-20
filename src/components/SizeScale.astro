@@ -1,0 +1,13 @@
+<p>
+  {Astro.props.sizeRef}{' '}
+  <svg width="120" viewBox="0 0 125 24" aria-hidden="true">
+    {['xs', 's', 'm', 'l', 'xl'].map((s, i) => (
+      <circle
+        cx={12 + i * 25}
+        cy="12"
+        r={3 + i * 2}
+        fill={s === Astro.props.sizeClass ? 'var(--brand)' : 'var(--line)'}
+      />
+    ))}
+  </svg>
+</p>

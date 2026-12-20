@@ -1,0 +1,13 @@
+---
+import { url } from '../lib/url';
+---
+
+<footer data-pagefind-ignore>
+  <div class="wrap row">
+    <small>© 北方观鸟指南 保持距离，不扰巢，不放录音引鸟。</small>
+    {['关于', '署名', '术语表'].map((t, i) => (
+      <a href={url(['about/', 'credits/', 'glossary/'][i])}>{t}</a>
+    ))}
+    <small>仓库待公布</small>
+  </div>
+</footer>

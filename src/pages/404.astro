@@ -1,0 +1,9 @@
+---
+import { url } from '../lib/url';
+import Layout from '../layouts/BaseLayout.astro';
+---
+
+<Layout title="没有找到这一页">
+  <p>请检查网址，或从图鉴重新出发。</p>
+  <a href={url()}>返回首页</a> <a href={url('birds/')}>浏览图鉴</a>
+</Layout>

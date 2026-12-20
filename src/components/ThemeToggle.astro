@@ -1,0 +1,18 @@
+<select aria-label="主题" id="theme">
+  <option value="auto">跟随系统</option>
+  <option value="light">浅色</option>
+  <option value="dark">深色</option>
+</select>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#theme')!;
+  const root = document.documentElement;
+  select.value = root.dataset.theme || 'auto';
+  select.onchange = () => {
+    root.dataset.theme = select.value;
+    try {
+      localStorage.setItem('theme', select.value);
+    } catch {
+      /* 私密模式 */
+    }
+  };
+</script>

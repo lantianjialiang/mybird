@@ -1,0 +1,30 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import { guides } from '@/lib/data';
+import { render } from 'astro:content';
+import Toc from '@/components/Toc.astro';
+export function getStaticPaths() {
+  return guides.map((g, i) => ({ params: { slug: g.id }, props: { g, i } }));
+}
+const { g, i } = Astro.props;
+const { Content, headings } = await render(g);
+---
+
+<Layout title={g.data.title} description={g.data.description} parent={['入门', 'start/']}>
+  <small>约 {g.data.readingMinutes} 分钟 · 内容待核对</small>
+  <Toc headings={headings} />
+  <article>
+    <Content />
+  </article>
+  <nav>
+    {[guides[i - 1], guides[i + 1]].map(
+      (a, j) =>
+        a && (
+          <a href={url('start/' + a.id + '/')}>
+            {j ? '下一篇' : '上一篇'} · {a.data.title}
+          </a>
+        ),
+    )}
+  </nav>
+</Layout>

@@ -1,0 +1,51 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import Card from '@/components/BirdCard.astro';
+import { sites, birds } from '@/lib/data';
+export function getStaticPaths() {
+  return sites.map(({ id, data: d }) => ({ params: { slug: id }, props: { d } }));
+}
+const { d } = Astro.props;
+---
+
+<Layout title={d.nameZh} description={d.highlights} parent={['地点', 'sites/']}>
+  <aside>出行前请以景区/保护区官方公告为准（开放时间、门票、预约、禁入区域可能变化）。</aside>
+  <p>
+    资料待核对 · {d.city} · {d.type} · {d.access}
+  </p>
+  <p>{d.description}</p>
+  <p>推荐月份：{d.bestMonths.join('、')} 月</p>
+  {d.seasonalSpecies.length > 0 && (
+    <nav aria-label="本地记录月份">
+      {Array.from(new Set(d.seasonalSpecies.flatMap(({ months }) => months)))
+        .sort((a, b) => a - b)
+        .map((month) => (
+          <a href={url('seasons/' + month + '/#xian')}>{month} 月记录</a>
+        ))}
+    </nav>
+  )}
+  {d.tips.map((t) => (
+    <p>· {t}</p>
+  ))}
+  <p>{d.ethicsNote}</p>在地图 App 中搜索：{d.nameZh}
+  {d.officialUrl && <a href={d.officialUrl}>官方信息</a>}
+  <h2>重点鸟种</h2>
+  <div class="birds">
+    {birds
+      .filter((b) => d.targetSpecies.includes(b.id))
+      .map((b) => (
+        <Card bird={b} />
+      ))}
+  </div>
+  {d.sources.length > 0 && (
+    <>
+      <h2>观察资料</h2>
+      <ul>
+        {d.sources.map(({ title, url }) => (
+          <li>{url ? <a href={url}>{title}</a> : title}</li>
+        ))}
+      </ul>
+    </>
+  )}
+</Layout>

@@ -1,0 +1,25 @@
+{
+  "nameZh": "西安渭河城市运动公园",
+  "province": "陕西",
+  "city": "西安",
+  "type": "城市公园",
+  "bestMonths": [12, 1, 2],
+  "highlights": "冬日从渭河岸上的开放区域观察开阔水面的绿头鸭",
+  "targetSpecies": ["lv-tou-ya"],
+  "beginnerFriendly": true,
+  "description": "从西安渭河城市运动公园一带的开放区域观察渭河水面。当地公开资料将渭河开阔水域列为绿头鸭的活动环境，可尝试分辨雄鸟的绿头与褐色雌鸟。记录时把岸边草地和主河道的观察结果分开，天冷时也留在堤岸的安全区域。",
+  "tips": ["出发前核对管理方公告，沿开放步道观察", "使用望远镜，保持距离，不投喂水鸟"],
+  "ethicsNote": "不进入封闭区域，不发布繁殖或夜栖点位。",
+  "sources": [
+    {
+      "title": "陕西自然博物馆 · 渭河水鸟观察",
+      "url": "https://bba.sxnm.net/wap/azr/13716.html"
+    },
+    {
+      "title": "西安经开区 · 渭河城市运动公园冬日导览",
+      "url": "https://xetdz.xa.gov.cn/xwzx/jkdt/2002936674941194242.html"
+    }
+  ],
+  "verified": false,
+  "updatedAt": "2026-12-20"
+}

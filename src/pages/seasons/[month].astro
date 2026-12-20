@@ -1,0 +1,71 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { url } from '@/lib/url';
+import Card from '@/components/BirdCard.astro';
+import Site from '@/components/SiteCard.astro';
+import { birdsByMonth, sites } from '@/lib/data';
+import { HABITATS } from '@/content/enums';
+import { xianMonth, xianSiteIds } from '@/lib/xian';
+export function getStaticPaths() {
+  return birdsByMonth
+    .slice(1)
+    .map((bs, i) => ({ params: { month: String(i + 1) }, props: { bs, m: i + 1 } }));
+}
+const { bs, m } = Astro.props;
+const local = xianMonth(m);
+---
+
+<Layout title={m + ' 月可见鸟种'} parent={['季节', 'seasons/']}>
+  <nav>
+    {[m === 1 ? 12 : m - 1, (m % 12) + 1].map((n) => (
+      <a href={url('seasons/' + n + '/')}>{n} 月</a>
+    ))}
+  </nav>
+  <p>居留型因地区而异，月份资料待核对。</p>
+  <section id="xian">
+    <h2>西安周边 · {m} 月</h2>
+    {local.locations.length ? (
+      <>
+        <p>以下鸟种和地点来自西安周边观察资料。月份为出行参考，不能保证遇见。</p>
+        <div class="birds">
+          {local.species.map((bird) => (
+            <Card bird={bird} />
+          ))}
+        </div>
+        <h3>西安周边推荐地点</h3>
+        <div class="grid">
+          {local.locations.map((s) => (
+            <Site site={s} />
+          ))}
+        </div>
+      </>
+    ) : (
+      <p>
+        本月暂无纳入日历的西安观察资料。<a href={url('sites/#xian')}>查看西安周边地点及参考来源</a>
+      </p>
+    )}
+  </section>
+  {HABITATS.map((h) => {
+    const matches = bs.filter((b) => b.data.habitats.includes(h));
+    return (
+      matches.length > 0 && (
+        <>
+          <h2>{h}</h2>
+          <div class="birds">
+            {matches.map((b) => (
+              <Card bird={b} />
+            ))}
+          </div>
+        </>
+      )
+    );
+  })}
+  <h2>北方其他推荐地点</h2>
+  <div class="grid">
+    {sites
+      .filter((s) => !xianSiteIds.has(s.id) && s.data.bestMonths.includes(m))
+      .map((s) => (
+        <Site site={s} />
+      ))}
+  </div>
+</Layout>

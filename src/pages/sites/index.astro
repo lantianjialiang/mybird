@@ -1,0 +1,66 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import Site from '@/components/SiteCard.astro';
+import { sites } from '@/lib/data';
+import { xianSites, xianSiteIds } from '@/lib/xian';
+import { url } from '@/lib/url';
+---
+
+<Layout title="观鸟地点">
+  <aside>出行前请以景区/保护区官方公告为准（开放时间、门票、预约、禁入区域可能变化）。</aside>
+  <p>数字为推荐月份，资料待核对。</p>
+  <select aria-label="地点类型" id="kind">
+    <option value="">全部类型</option>
+    {Array.from(new Set(sites.map((s) => s.data.type))).map((t) => (
+      <option>{t}</option>
+    ))}
+  </select>
+  <label>
+    <input id="easy" type="checkbox" />
+    新手友好
+  </label>
+  <p id="site-empty" aria-live="polite" hidden>
+    没有匹配的地点，请更换类型或取消新手友好。
+  </p>
+  <section id="xian">
+    <h2>西安周边观鸟</h2>
+    <p>
+      从浐灞湿地、雁鸣湖和渭河沿岸开始。按月查找有本地记录的鸟种。{' '}
+      <a href={url('seasons/#xian')}>查看西安观鸟日历</a>
+    </p>
+    <div class="grid">
+      {xianSites.map((s) => (
+        <Site site={s} />
+      ))}
+    </div>
+  </section>
+  {Object.entries(
+    Object.groupBy(
+      sites.filter(({ id }) => !xianSiteIds.has(id)),
+      (s) => s.data.province,
+    ),
+  ).map(([p, list]) => (
+    <section>
+      <h2>{p}</h2>
+      <div class="grid">
+        {list?.map((s) => (
+          <Site site={s} />
+        ))}
+      </div>
+    </section>
+  ))}
+  <script>
+    const kind = document.querySelector<HTMLSelectElement>('#kind')!,
+      easy = document.querySelector<HTMLInputElement>('#easy')!;
+    kind.onchange = easy.onchange = () => {
+      for (const el of document.querySelectorAll<HTMLElement>('.place'))
+        el.hidden =
+          (!!kind.value && kind.value !== el.dataset.type) ||
+          (easy.checked && el.dataset.easy !== 'true');
+      for (const s of document.querySelectorAll('section'))
+        s.hidden = !s.querySelector('.place:not([hidden])');
+      document.querySelector<HTMLElement>('#site-empty')!.hidden =
+        !!document.querySelector('.place:not([hidden])');
+    };
+  </script>
+</Layout>

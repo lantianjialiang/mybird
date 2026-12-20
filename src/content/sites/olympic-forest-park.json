@@ -1,0 +1,17 @@
+{
+  "nameZh": "奥林匹克森林公园",
+  "province": "北京",
+  "city": "北京",
+  "type": "城市公园",
+  "bestMonths": [3, 4, 10],
+  "highlights": "在林缘对比树冠和草地上的鸟群",
+  "targetSpecies": ["shu-ma-que", "xi-que", "hui-xi-que", "yuan-dong-shan-que"],
+  "description": "奥林匹克森林公园的观察主题是在林缘对比树冠和草地上的鸟群。第一次到访可以只选一段允许通行的步道，走一小段就停下来，分别观察近处和远处。先记录开阔处活动的鸟，再回头看看植被边缘，比较两处的种类和数量。返程时沿原路复看，把逆光时未能看清的特征补在笔记上。",
+  "tips": ["按现场标识选择开放路线", "携带望远镜，留在步道上观察"],
+  "ethicsNote": "不靠近巢区，不进入封闭区域。",
+  "beginnerFriendly": true,
+  "sources": [{ "title": "北方观鸟指南 PRD 第 14 章选题，待人工复核" }],
+  "verified": false,
+  "draft": false,
+  "updatedAt": "2026-12-20"
+}

@@ -1,0 +1,38 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { birds } from '@/lib/data';
+import BirdCard from '@/components/BirdCard.astro';
+import FilterPanel from '@/components/FilterPanel.astro';
+---
+
+<Layout title="鸟种图鉴">
+  <p>资料待核对，居留型因地区而异。月历从左到右为 1 至 12 月，数字表示可见月份。</p>
+  <div class="catalog">
+    <FilterPanel />
+    <div>
+      <p aria-live="polite" id="count">
+        共 {birds.length} 种鸟
+      </p>
+      <button id="clear" hidden>
+        没有匹配项，清除筛选
+      </button>
+      <div class="birds" id="results">
+        {birds.map((b) => (
+          <BirdCard bird={b} />
+        ))}
+      </div>
+    </div>
+  </div>
+  <style>
+    .catalog {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .catalog {
+        display: block;
+      }
+    }
+  </style>
+</Layout>

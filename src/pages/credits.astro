@@ -1,0 +1,32 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { birds, sites } from '@/lib/data';
+---
+
+<Layout title="图片与资料署名">
+  <p>无照片的条目使用本站统一剪影。</p>
+  {birds.map((b) =>
+    b.data.images.map((i) => (
+      <p>
+        {b.data.nameZh} · {i.credit} ·{' '}
+        {i.licenseUrl ? (
+          <a href={i.licenseUrl}>{i.licenseName ?? i.license}</a>
+        ) : (
+          (i.licenseName ?? i.license)
+        )}
+        {i.sourceUrl && (
+          <>
+            {' '}
+            · <a href={i.sourceUrl}>原图</a> · 已缩放及转码
+          </>
+        )}
+      </p>
+    )),
+  )}
+  <h2>参考资料</h2>
+  {Array.from(new Set([...birds, ...sites].flatMap((b) => b.data.sources.map((s) => s.title)))).map(
+    (t) => (
+      <p>{t}</p>
+    ),
+  )}
+</Layout>

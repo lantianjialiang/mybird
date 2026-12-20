@@ -1,0 +1,68 @@
+{
+  "nameZh": "西安浐灞国家湿地公园",
+  "province": "陕西",
+  "city": "西安",
+  "type": "湿地",
+  "bestMonths": [11, 12, 1, 2],
+  "highlights": "冬天从岸上对比游鸭、白骨顶和长腿涉禽",
+  "targetSpecies": [
+    "ban-zui-ya",
+    "lv-tou-ya",
+    "bai-gu-ding",
+    "cang-lu",
+    "ye-lu",
+    "bei-hong-wei-qu",
+    "pu-tong-cui-niao",
+    "hei-shui-ji"
+  ],
+  "beginnerFriendly": true,
+  "description": "冬季观察可从园区开放步道开始。先看开阔水面，比较绿头鸭与斑嘴鸭的嘴色和头部花纹，再把视线移到浅水边，找站姿较高的苍鹭。白骨顶在远处容易和深色鸭群混在一起，可以用望远镜寻找额前明亮的白色。北红尾鸲则可留意灌丛边缘。",
+  "tips": ["出发前核对管理方公告，沿开放步道观察", "使用望远镜，保持距离，不投喂水鸟"],
+  "ethicsNote": "不进入封闭区域，不发布繁殖或夜栖点位。",
+  "sources": [
+    {
+      "title": "国家林业和草原局 · 西安浐灞候鸟观察",
+      "url": "https://www.forestry.gov.cn/c/www/sddfdt/545087.jhtml"
+    },
+    {
+      "title": "中国水利报 · 西安城里鸟儿多",
+      "url": "https://www.chinawater.com.cn/dfpd/sxzq2024/mtgz/202405/t20240517_1044141.html"
+    },
+    {
+      "url": "https://sn.cri.cn/2022-04-26/546fbffd-4396-f17f-9bdb-816cc4775dcc.html",
+      "title": "国际在线 · 四月苍鹭观察报道"
+    },
+    {
+      "url": "https://sn.cri.cn/2025-07-15/e44113a9-c94e-6bb6-e393-ab6b82c9a589.html",
+      "title": "国际在线 · 七月浐灞湿地监测采访"
+    },
+    {
+      "url": "https://xa.wenming.cn/wjieri/wmsj/wmqx/202609/t20260917_9358495.html",
+      "title": "西安文明网 · 九月浐灞湿地水鸟观察"
+    },
+    {
+      "url": "https://cbip.xa.gov.cn/xwzx/gzdt/1940326000826519554.html",
+      "title": "西安浐灞国际港 · 六月普通翠鸟救护记录"
+    }
+  ],
+  "verified": false,
+  "updatedAt": "2026-12-20",
+  "seasonalSpecies": [
+    {
+      "months": [11, 12, 1, 2],
+      "birds": ["ban-zui-ya", "lv-tou-ya", "bai-gu-ding", "cang-lu", "ye-lu", "bei-hong-wei-qu"]
+    },
+    {
+      "months": [4, 9],
+      "birds": ["cang-lu"]
+    },
+    {
+      "months": [6],
+      "birds": ["pu-tong-cui-niao"]
+    },
+    {
+      "months": [7],
+      "birds": ["hei-shui-ji", "lv-tou-ya"]
+    }
+  ]
+}

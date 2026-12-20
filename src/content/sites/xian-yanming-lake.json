@@ -1,0 +1,21 @@
+{
+  "nameZh": "西安雁鸣湖公园",
+  "province": "陕西",
+  "city": "西安",
+  "type": "湖泊水库",
+  "bestMonths": [3],
+  "highlights": "参考三月记录，在湖面寻找白骨顶并观察空中猛禽",
+  "targetSpecies": ["bai-gu-ding", "hong-sun"],
+  "beginnerFriendly": true,
+  "description": "西安交通大学观鸟组曾在三月的雁鸣湖区域记录到白骨顶和红隼。沿允许通行的湖岸步道活动，先把望远镜对准开阔水面，再用肉眼扫一遍高处和空地上方。复访时可以把看到的鸟和没能确认的轮廓分开记录，方便以后比较。",
+  "tips": ["出发前核对管理方公告，沿开放步道观察", "使用望远镜，保持距离，不投喂水鸟"],
+  "ethicsNote": "不进入封闭区域，不发布繁殖或夜栖点位。",
+  "sources": [
+    {
+      "title": "西安交通大学 · 2019 年 3 月雁鸣湖观察记录",
+      "url": "https://cy.xjtu.edu.cn/info/1004/6793.htm"
+    }
+  ],
+  "verified": false,
+  "updatedAt": "2026-12-20"
+}

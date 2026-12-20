@@ -1,0 +1,8 @@
+dist/
+.astro/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+pnpm-lock.yaml
+north-birding-guide-PRD.md

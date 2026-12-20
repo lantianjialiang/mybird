@@ -1,0 +1,59 @@
+---
+import { url } from '../lib/url';
+import type { Bird } from '@/lib/derive';
+import Status from './StatusBadge.astro';
+import Image from './ImageWithCredit.astro';
+import Month from './MonthBar.astro';
+const bird: Bird = Astro.props.bird;
+const d = bird.data;
+---
+
+<a class="card bird" href={url('birds/' + bird.id + '/')} data-id={bird.id}>
+  <div class="bird-media">
+    <Image image={d.images[0]} showCredit={false} />
+  </div>
+  <strong>{d.nameZh}</strong>
+  <small>
+    <i>{d.nameSci}</i>
+  </small>
+  <Status status={d.status} />
+  <p>{d.summary}</p>
+  <Month present={d.monthsPresent} />
+</a>
+<style>
+  .bird-media {
+    aspect-ratio: 3 / 2;
+    background: var(--bg);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bird-media :global(figure),
+  .bird-media :global(picture),
+  .bird-media :global(img),
+  .bird-media :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .bird {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    font-size: 15px;
+  }
+  .bird > small {
+    margin-bottom: 8px;
+  }
+  .bird strong {
+    font: bold 22px var(--font-serif);
+    margin: 12px 0 3px;
+  }
+  .bird p {
+    flex: 1;
+  }
+  .bird:hover {
+    border-color: var(--brand);
+    text-decoration: none;
+  }
+</style>

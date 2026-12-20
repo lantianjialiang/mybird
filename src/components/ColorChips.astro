@@ -1,0 +1,38 @@
+---
+import { COLORS } from '@/content/enums';
+const colors = [
+  '#242323',
+  '#fff',
+  '#8e9292',
+  '#825538',
+  '#a64c32',
+  '#e6c436',
+  '#df7826',
+  '#bf3d37',
+  '#427ba9',
+  '#4a8751',
+];
+---
+
+{COLORS.map((c, i) => (
+  <label>
+    <input type="checkbox" name="color" value={c} />
+    <span style={'background:' + colors[i]}></span>
+    {c}
+  </label>
+))}
+<style>
+  label {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-right: 7px;
+    font-size: 15px;
+  }
+  span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-muted);
+  }
+</style>

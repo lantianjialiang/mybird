@@ -1,0 +1,33 @@
+---
+import Layout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const terms = (await getCollection('glossary')).sort((a, b) =>
+  a.data.term.localeCompare(b.data.term, 'zh'),
+);
+---
+
+<Layout title="观鸟术语表">
+  <input type="search" aria-label="查找术语" placeholder="查找术语" />
+  <p>释义待核对</p>
+  {Object.entries(Object.groupBy(terms, (t) => t.data.pinyin?.[0].toUpperCase() || '#')).map(
+    ([k, list]) => (
+      <section>
+        <h2>{k}</h2>
+        {list?.map(({ data: d }) => (
+          <p>
+            <strong>{d.term}</strong> {d.definition}
+          </p>
+        ))}
+      </section>
+    ),
+  )}
+  <script>
+    const input = document.querySelector('input')!;
+    input.oninput = () => {
+      for (const p of document.querySelectorAll('section p'))
+        (p as HTMLElement).hidden = !p.textContent?.includes(input.value);
+      for (const section of document.querySelectorAll('section'))
+        section.hidden = !section.querySelector('p:not([hidden])');
+    };
+  </script>
+</Layout>

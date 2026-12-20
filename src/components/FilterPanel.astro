@@ -1,0 +1,161 @@
+---
+import ColorChips from './ColorChips.astro';
+import { birds } from '@/lib/data';
+import { COLORS, HABITATS, REGIONS, SIZE, STATUS } from '@/content/enums';
+const facets: [string, string, readonly string[], string[]?][] = [
+  ['status', '居留型', STATUS, ['留鸟', '夏候鸟', '冬候鸟', '旅鸟']],
+  ['size', '体型', SIZE, ['比麻雀小', '麻雀', '乌鸫', '喜鹊', '苍鹭']],
+  ['color', '主色', COLORS],
+  ['habitat', '生境', HABITATS],
+  ['region', '地区', REGIONS],
+];
+const data = birds.map(({ data: d }) => ({
+  status: d.status,
+  size: [d.sizeClass],
+  color: d.colors,
+  habitat: d.habitats,
+  region: d.regions,
+  month: d.monthsPresent.map(String),
+  easy: d.beginnerFriendly ? ['1'] : [],
+  q: [d.nameZh, d.nameSci, ...d.aliases].join(' '),
+  date: +d.updatedAt,
+}));
+---
+
+<div hidden id="tools">
+  <button id="open">筛选条件</button>
+  <dialog aria-label="筛选条件" id="drawer"></dialog>
+  <form id="filters" class="card" data-items={JSON.stringify(data)}>
+    <button type="button" id="done">
+      查看结果
+    </button>
+    <input type="search" name="q" aria-label="搜索鸟种" placeholder="中文名、别名、学名" />
+    <select name="sort" aria-label="排序">
+      <option value="">推荐排序</option>
+      <option value="name">拼音排序</option>
+      <option value="date">最近更新</option>
+    </select>
+    <select name="month" aria-label="月份">
+      <option value="">全年</option>
+      {Array.from({ length: 12 }, (_, i) => (
+        <option value={i + 1}>{i + 1} 月</option>
+      ))}
+    </select>
+    <label>
+      <input type="checkbox" name="easy" value="1" />
+      新手友好
+    </label>
+    {facets.map(([name, t, vs, labels]) => (
+      <fieldset>
+        <legend>{t}</legend>
+        {name === 'color' ? (
+          <ColorChips />
+        ) : (
+          vs.map((v, i) => (
+            <label>
+              <input type="checkbox" name={name} value={v} />
+              {labels?.[i] ?? v}
+            </label>
+          ))
+        )}
+      </fieldset>
+    ))}
+    <button type="reset">清除筛选</button>
+  </form>
+</div>
+<style>
+  fieldset {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 16px 0;
+    padding: 6px 0;
+  }
+  label {
+    display: inline-block;
+    font-size: 15px;
+    margin-right: 6px;
+  }
+  select,
+  input {
+    margin-block: 6px;
+  }
+  #open,
+  #done {
+    display: none;
+  }
+  @media (max-width: 768px) {
+    #open,
+    #done {
+      display: block;
+    }
+    dialog {
+      margin: auto 0 0;
+      width: 100%;
+      max-width: none;
+      padding: 0;
+      max-height: 85vh;
+    }
+    #done {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+  }
+</style>
+<script>
+  const get = (id: string) => document.getElementById(id)!;
+  const tools = get('tools'),
+    form = get('filters') as HTMLFormElement,
+    drawer = get('drawer') as HTMLDialogElement;
+  const media = matchMedia('(max-width:768px)');
+  function move() {
+    drawer.close();
+    (media.matches ? drawer : tools).append(form);
+  }
+  media.onchange = move;
+  move();
+  get('open').onclick = () => drawer.showModal();
+  get('done').onclick = () => drawer.close();
+  const data = JSON.parse(form.dataset.items!);
+  const cards = Array.from(get('results').children) as HTMLElement[];
+  const params = new URLSearchParams(location.search);
+  for (const el of form.querySelectorAll('input,select')) {
+    if (el instanceof HTMLInputElement && el.type === 'checkbox')
+      el.checked = params.getAll(el.name).includes(el.value);
+    else if (el instanceof HTMLInputElement || el instanceof HTMLSelectElement)
+      el.value = params.get(el.name) || '';
+  }
+  function filter() {
+    const q = new URLSearchParams();
+    new FormData(form).forEach((v, k) => {
+      if (v) q.append(k, String(v));
+    });
+    const keys = [...new Set(q.keys())].filter((k) => k !== 'sort' && k !== 'q');
+    let count = 0;
+    cards
+      .map((el, i) => ({ el, d: data[i] }))
+      .sort((a, b) =>
+        q.get('sort') === 'name'
+          ? a.d.q.localeCompare(b.d.q, 'zh')
+          : q.get('sort') === 'date'
+            ? b.d.date - a.d.date
+            : 0,
+      )
+      .forEach(({ el, d }) => {
+        el.hidden =
+          !d.q.toLowerCase().includes((q.get('q') || '').trim().toLowerCase()) ||
+          keys.some((k) => !q.getAll(k).some((x) => d[k].includes(x)));
+        if (!el.hidden) count++;
+        get('results').append(el);
+      });
+    get('count').textContent = '找到 ' + count + ' 种鸟';
+    get('clear').hidden = !!count;
+    history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
+  }
+  form.oninput = filter;
+  form.onsubmit = (e) => e.preventDefault();
+  form.onreset = () => setTimeout(filter);
+  get('clear').onclick = () => form.reset();
+  tools.hidden = false;
+  filter();
+</script>

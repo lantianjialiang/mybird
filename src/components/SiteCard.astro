@@ -1,0 +1,19 @@
+---
+import { url } from '@/lib/url';
+import Month from './MonthBar.astro';
+const { id, data: d } = Astro.props.site;
+---
+
+<a
+  class="card place"
+  data-easy={String(d.beginnerFriendly)}
+  data-type={d.type}
+  href={url('sites/' + id + '/')}
+>
+  <small>
+    {d.province === d.city ? d.city : d.province + ' · ' + d.city} · {d.type}
+  </small>
+  <h3>{d.nameZh}</h3>
+  <p>{d.highlights}</p>
+  <Month present={d.bestMonths} />
+</a>

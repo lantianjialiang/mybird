@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/url';
+const { parent, title } = Astro.props;
+---
+
+<nav class="muted" aria-label="面包屑" data-pagefind-ignore>
+  <a href={url()}>首页</a>
+  {parent && (
+    <>
+      {' '}
+      / <a href={url(parent[1])}>{parent[0]}</a>
+    </>
+  )}{' '}
+  / {title}
+</nav>
